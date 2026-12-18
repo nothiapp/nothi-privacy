@@ -17,20 +17,24 @@
 <h1>Privacy Policy</h1>
 <p><strong>App:</strong> Nothi – Notification History<br>
 <strong>Package:</strong> com.nothi.app<br>
-<strong>Effective date:</strong> October 17, 2026</p>
+<strong>Effective date:</strong> November 25, 2026</p>
 
 <p>This policy explains what data the Nothi: Notification History Android app ("Nothi", "the app") handles, where it goes, and how you can delete it. "We" and "us" refer to the developer of Nothi.</p>
 
 <h2>1. Notifications you capture</h2>
 <p>Nothi saves the notifications your phone receives so you can find them later. To do this it needs Android's <strong>Notification access</strong> permission, which you grant yourself in system settings and can revoke at any time.</p>
-<p>For each notification Nothi stores: the app name and package name, title, text, expanded text, time, a category the app assigns, links found in the text, and whether the notification contained a one-time code (OTP). <strong>OTP codes themselves are never written to storage</strong>; Nothi only shows them in a temporary alert while the notification is fresh.</p>
+<p>For each notification Nothi stores: the app name and package name, title, text, expanded text, time, a category the app assigns, links found in the text, and whether the notification contained a one-time code (OTP). Nothi does not keep a separate copy of detected OTP codes; it only shows them in a temporary alert while the notification is fresh. However, the original notification text is saved like any other notification, so it can still contain the code.</p>
+<p><strong>You can exclude sensitive notifications.</strong> In <strong>Settings &rarr; Notifications</strong> you can turn on &ldquo;Don&rsquo;t save verification codes&rdquo; and &ldquo;Don&rsquo;t save banking notifications&rdquo;. Notifications matching these are never written to history (and therefore never uploaded by Cloud Sync). OTP alerts and Smart Alerts can still appear for them, because those are shown from memory at the moment the notification arrives. Detection is automatic and may not catch every notification; you can also block any app entirely. These switches only affect notifications that arrive after you turn them on. To remove ones already saved, use <strong>Settings &rarr; Notifications &rarr; Delete saved codes &amp; banking notifications</strong>; copies already uploaded by Cloud Sync are removed with &ldquo;Delete cloud data &amp; account&rdquo; (section 6).</p>
 <p>This data is stored in the app's private storage on your device. It is not encrypted by Nothi beyond the protection Android itself gives app storage.</p>
-<p>Nothi does not send your notifications anywhere unless you turn on Cloud Sync (section 2).</p>
+<p>Nothi does not upload your notifications to us or to Google unless you turn on Cloud Sync (section 2). Files you create yourself (export, automatic backup, shared images) are described below.</p>
+<p><strong>Export and automatic backup (Premium).</strong> Manual export saves a file to your Downloads folder. If you turn on automatic backup, Nothi writes a copy of your saved notifications once a day to the folder you choose and keeps the three newest copies. These files are <strong>not encrypted</strong> and can contain private messages. If the folder you choose is synced by a cloud service, that service receives the files.</p>
+<p><strong>Weekly summary image.</strong> &quot;Share my week&quot; creates an image with notification counts, the names of the apps that sent the most notifications and the busiest day. It contains no notification text and is shared only with the app you pick.</p>
+<p><strong>App lock (Premium).</strong> If you turn it on, Android checks your fingerprint, face or screen lock. Nothi never receives biometric data or your screen lock. While it is on, home screen widgets hide notification content.</p>
 
 <h2>2. Cloud Sync (optional, Premium)</h2>
 <p>Cloud Sync is off by default. If you turn it on in Settings and sign in with your Google account:</p>
 <ul>
-  <li>The notification data described in section 1 (except OTP codes) is uploaded to <strong>Google Firebase (Cloud Firestore)</strong> and stored under your Google account, so you can restore it on another device.</li>
+  <li>The notification data described in section 1 (except OTP codes and any notifications you exclude) is uploaded to <strong>Google Firebase (Cloud Firestore)</strong> and stored under your Google account, so you can restore it on another device.</li>
   <li>Firebase Authentication receives your Google account identifier and email address to sign you in.</li>
   <li>Data is sent over an encrypted (HTTPS/TLS) connection.</li>
 </ul>
@@ -53,7 +57,7 @@
 
 <h2>6. Keeping and deleting your data</h2>
 <ul>
-  <li><strong>On your device:</strong> notifications are kept for the retention period you choose in Settings and within the storage limit of your plan. You can delete individual notifications or all of them in the app. Uninstalling the app deletes all data stored on the device.</li>
+  <li><strong>On your device:</strong> notifications are kept for the retention period you choose in Settings and within the storage limit of your plan; starred and archived notifications are not removed by the retention period. You can delete individual notifications or all of them in the app. Uninstalling the app deletes all data in the app's storage. Export and backup files that you saved to other folders stay there until you delete them.</li>
   <li><strong>In the cloud (Cloud Sync):</strong> see "Delete your account and cloud data" below.</li>
 </ul>
 
@@ -71,6 +75,7 @@
   <li><strong>Post notifications</strong> — to show OTP alerts, Smart Alerts and app reminders.</li>
   <li><strong>Ignore battery optimizations</strong> (optional) — so Android does not stop the capture service in the background.</li>
   <li><strong>Internet / network state</strong> — for Cloud Sync, analytics, ads and purchases.</li>
+  <li><strong>Biometric</strong> (optional) — only to unlock the app when app lock is on.</li>
 </ul>
 
 <h2>8. Sharing and selling</h2>
